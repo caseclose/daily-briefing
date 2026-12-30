@@ -43,6 +43,13 @@ function formatDateLabel(dateStr) {
   return `${y}年${m}月${d}日`;
 }
 
+function formatTitleHtml(title) {
+  return escapeHtml(title).replace(
+    /(\d{4}年\d{1,2}月\d{1,2}日(?:（[^）]+）)?)/g,
+    '<span class="title-date">$1</span>',
+  );
+}
+
 function rfc822Date(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
   const utc = new Date(Date.UTC(y, m - 1, d, 7 - 8, 30, 0));
@@ -442,14 +449,23 @@ function layout({ title, description, prefix, canonicalPath, body, pageClass }) 
           <span class="brand-kicker">Daily Briefing</span>
           <strong class="brand-title">每日晨报</strong>
         </a>
-        <p class="brand-sub">${escapeHtml(SITE_SUBTITLE)}</p>
+        <p class="brand-sub">
+          <span class="brand-sub-full">${escapeHtml(SITE_SUBTITLE)}</span>
+          <span class="brand-sub-short">大模型 · AI 科技 · 美股宏观 · 每日 7:30</span>
+        </p>
       </div>
       <nav class="header-actions" aria-label="站点导航">
         <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="${prefix}feed.xml">RSS</a>
-        <button type="button" class="theme-toggle" data-theme-toggle>
-          <span class="theme-toggle-light">切换到深色</span>
-          <span class="theme-toggle-dark">切换到浅色</span>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换颜色主题">
+          <span class="theme-toggle-light">
+            <span class="theme-label">切换到深色</span>
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+          </span>
+          <span class="theme-toggle-dark">
+            <span class="theme-label">切换到浅色</span>
+            <span class="theme-icon" aria-hidden="true">☀️</span>
+          </span>
         </button>
       </nav>
     </div>
@@ -516,7 +532,7 @@ function briefingArticle(item, { prefix, showNav, prev, next }) {
   return `<article class="briefing" id="content">
     <header class="briefing-header">
       <p class="date-badge"><time datetime="${item.date}">${item.date}</time> · ${escapeHtml(item.weekday)}</p>
-      <h1>${escapeHtml(item.title)}</h1>
+      <h1>${formatTitleHtml(item.title)}</h1>
       <p class="briefing-summary">${escapeHtml(item.summary)}</p>
     </header>
     <div class="briefing-body">

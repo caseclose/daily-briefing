@@ -133,6 +133,15 @@ a:hover {
   font-size: 0.95rem;
 }
 
+.brand-sub-short,
+.theme-icon {
+  display: none;
+}
+
+.title-date {
+  white-space: nowrap;
+}
+
 .header-actions {
   align-items: center;
   flex-wrap: wrap;
@@ -397,7 +406,6 @@ input[type="date"] {
 }
 
 @media (max-width: 900px) {
-  .header-inner,
   .footer-inner,
   .briefing-nav {
     flex-direction: column;
@@ -412,5 +420,118 @@ input[type="date"] {
   .archive-panel {
     position: static;
     max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    width: min(1180px, calc(100% - 1.25rem));
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand actions"
+      "sub sub";
+    align-items: center;
+    column-gap: 0.6rem;
+    row-gap: 0.2rem;
+    padding: 0.55rem 0 0.5rem;
+  }
+
+  .brand {
+    display: contents;
+  }
+
+  .brand-link {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .brand-kicker,
+  .brand-sub-full {
+    display: none;
+  }
+
+  .brand-title {
+    font-size: 1.28rem;
+    line-height: 1.15;
+  }
+
+  .brand-sub {
+    grid-area: sub;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub-short {
+    display: inline;
+  }
+
+  .header-actions {
+    grid-area: actions;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+
+  .header-actions a,
+  .theme-toggle {
+    padding: 0.22rem 0.5rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+
+  .theme-toggle {
+    min-width: 2rem;
+    padding-inline: 0.42rem;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .theme-icon {
+    display: inline;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .home-layout,
+  .article-layout {
+    gap: 1rem;
+    padding: 0.7rem 0 2rem;
+  }
+
+  .briefing {
+    padding: 0.9rem 0.85rem 1.1rem;
+  }
+
+  .date-badge {
+    margin-bottom: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .briefing h1 {
+    margin-bottom: 0.4rem;
+    font-size: 1.22rem;
+    line-height: 1.28;
+  }
+
+  .briefing-summary {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .briefing-body {
+    font-size: 1rem;
+  }
+
+  .archive-panel {
+    padding: 0.9rem;
   }
 }
