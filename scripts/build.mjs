@@ -4,6 +4,7 @@
  * Reads briefings/YYYY-MM-DD.md (with or without YAML frontmatter)
  * and writes a GitHub Pages-ready site to _site/.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,6 +20,17 @@ const SITE_SUBTITLE = "大模型 · AI 科技 · 美股与宏观｜北京时间�
 const REPO_URL = "https://github.com/caseclose/daily-briefing";
 const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 const DATE_FILE_RE = /^(\d{4}-\d{2}-\d{2})\.md$/;
+
+function assetVersion(filename) {
+  const filePath = path.join(ASSETS_DIR, filename);
+  if (!fs.existsSync(filePath)) return "";
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex").slice(0, 8);
+}
+
+function assetHref(prefix, filename) {
+  const version = assetVersion(filename);
+  return version ? `${prefix}assets/${filename}?v=${version}` : `${prefix}assets/${filename}`;
+}
 
 function escapeHtml(value) {
   return String(value)
@@ -438,7 +450,7 @@ function layout({ title, description, prefix, canonicalPath, body, pageClass }) 
   <link rel="canonical" href="${escapeHtml(canonical)}">
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE_TITLE)}" href="${prefix}feed.xml">
   <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/style.css">
+  <link rel="stylesheet" href="${assetHref(prefix, "style.css")}">
 </head>
 <body class="${pageClass}">
   <a class="skip-link" href="#content">跳到正文</a>
@@ -477,7 +489,7 @@ function layout({ title, description, prefix, canonicalPath, body, pageClass }) 
       <p><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">caseclose/daily-briefing</a> · <a href="${prefix}feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="${prefix}assets/app.js" defer></script>
+  <script src="${assetHref(prefix, "app.js")}" defer></script>
 </body>
 </html>
 `;
